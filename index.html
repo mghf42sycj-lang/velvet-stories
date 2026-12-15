@@ -209,7 +209,10 @@ async function send(){
   ].join("\n");
   const response=await fetch("https://velvet-stories-api.rrkvjgfggj.workers.dev/",{
    method:"POST",
-   headers:{"Content-Type":"application/json"},
+   headers:{
+  "Content-Type":"application/json",
+  "Authorization":"Bearer "+(await auth.currentUser.getIdToken())
+},
    body:JSON.stringify({message:val,history:conversation,systemInstruction})
   });
   let data={};
@@ -242,5 +245,21 @@ if("serviceWorker" in navigator){
  window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(err=>console.warn("Service worker:",err)));
 }
 })();
+</script>
+ <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getAuth, sendSignInLinkToEmail, isSignInWithEmailLink, signInWithEmailLink } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDnDetXTUDr5x9dkYrGNp2filD1-vbYmto",
+  authDomain: "velvet-stories-c6fb8.firebaseapp.com",
+  projectId: "velvet-stories-c6fb8",
+  storageBucket: "velvet-stories-c6fb8.firebasestorage.app",
+  messagingSenderId: "880768354122",
+  appId: "1:880768354122:web:657f616a3f240d82e0e3b3"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
 </script>
 </body></html>
