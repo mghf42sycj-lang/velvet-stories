@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#160f1c">
+<title>Velvet Stories — prototype</title>
+<style>
+:root{--bg:#100b14;--panel:#1b1321;--panel2:#24182b;--line:#3a2941;--text:#f7eff8;--muted:#bcaabd;--pink:#e6a3c7;--gold:#d8b27b;--accent:#a85c8b}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{background:radial-gradient(ellipse at 50% -20%,#48243f 0%,#1b1120 42%,#100b14 78%);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button,input,textarea,select{font:inherit}button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.app{max-width:760px;margin:0 auto;min-height:100dvh;padding:18px 16px 30px}
+header{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 20px}
+.brand{font-family:Georgia,serif;font-size:26px;letter-spacing:.5px}.brand span{color:var(--pink)}
+.eyebrow{font-size:10px;letter-spacing:2.4px;color:var(--gold);text-transform:uppercase;margin-top:3px}
+.pill{border:1px solid #68445f;border-radius:30px;padding:8px 12px;color:var(--pink);font-size:11px;background:#281a2a}
+h1{font:26px Georgia,serif;margin:10px 0 7px}h2{font:21px Georgia,serif;margin:0 0 14px}
+.sub{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 18px}
+.tabs{display:flex;gap:8px;padding:5px;background:#170f1c;border:1px solid var(--line);border-radius:16px;margin-bottom:22px}
+.tab{flex:1;border:0;border-radius:12px;padding:11px 6px;background:transparent;color:var(--muted);font-size:13px}
+.tab.active{background:linear-gradient(135deg,#69405f,#3c2946);color:white;box-shadow:0 4px 14px #0005}
+.view{display:none}.view.active{display:block}
+.hero{border:1px solid #63445f;border-radius:22px;padding:20px;background:linear-gradient(135deg,#3b2038,#211626 68%);margin-bottom:20px;position:relative;overflow:hidden}
+.hero:after{content:"✦";position:absolute;right:18px;top:8px;font-size:70px;color:#e6a3c71b}
+.hero .sub{max-width:85%;margin-bottom:0}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 12px}
+.section-head h2{margin:0}
+.small-btn{background:transparent;color:var(--pink);border:1px solid #69445f;border-radius:22px;padding:8px 12px;font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:linear-gradient(160deg,#281a2e,#18111e);min-width:0}
+.portrait{height:170px;display:flex;align-items:flex-end;padding:14px;position:relative;overflow:hidden;background:linear-gradient(145deg,#8b5a72,#302038 58%,#17101c)}
+.portrait:before{content:"";position:absolute;width:145px;height:190px;border-radius:50% 50% 35% 35%;left:50%;top:20px;transform:translateX(-50%);background:linear-gradient(160deg,#d9b4a5,#75505e 55%,#261b2b);filter:drop-shadow(0 10px 15px #0008)}
+.portrait:after{content:"";position:absolute;width:118px;height:135px;border-radius:48% 48% 44% 44%;left:50%;top:30px;transform:translateX(-50%);background:linear-gradient(135deg,#e1b8a7,#a8797b 70%,#694957);box-shadow:0 -16px 0 9px #251822}
+.portrait.adrian{background:linear-gradient(145deg,#53616d,#25273a 60%,#15101c)}.portrait.adrian:before{background:linear-gradient(160deg,#c7b5a8,#5a4b55 60%,#1b1825)}.portrait.adrian:after{background:linear-gradient(135deg,#d8b9a7,#987b77);box-shadow:0 -16px 0 9px #392b2c}
+.portrait.leon{background:linear-gradient(145deg,#94724e,#392a2d 60%,#17101c)}.portrait.leon:before{background:linear-gradient(160deg,#d9c0a6,#735b4c 60%,#211a20)}.portrait.leon:after{background:linear-gradient(135deg,#e1c0a5,#a27d67);box-shadow:0 -16px 0 9px #4a3028}
+.portrait-label{position:relative;z-index:2;font:11px Georgia,serif;letter-spacing:1px;color:#fff9;text-transform:uppercase}
+.card-body{padding:12px}.name{font:18px Georgia,serif;margin-bottom:5px}.desc{font-size:12px;color:var(--muted);line-height:1.4;min-height:34px}.tag{display:inline-block;margin-top:9px;padding:5px 8px;border-radius:20px;background:#39243a;color:#e7b5d0;font-size:10px}
+.card-actions{padding:0 12px 13px}.primary,.secondary,.danger{border:0;border-radius:13px;padding:12px 14px;color:#fff;background:linear-gradient(135deg,#a65e8c,#704365);font-weight:600;font-size:13px;width:100%;min-height:44px}
+.secondary{background:#302238;border:1px solid #604362;color:#f0d7e8}.danger{background:#45232d;border:1px solid #75404e}
+.panel{background:#1b1321;border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+label{display:block;font-size:12px;color:var(--pink);margin:12px 0 7px}
+input,textarea,select{width:100%;background:#120d17;border:1px solid #49344f;border-radius:12px;padding:12px;color:var(--text);outline:none}
+textarea{resize:vertical;min-height:90px;line-height:1.45}input:focus,textarea:focus,select:focus{border-color:var(--pink)}
+.chat-top{display:flex;align-items:center;gap:12px;margin-bottom:15px}
+.avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#c18ca8,#49304f);display:grid;place-items:center;font:20px Georgia,serif;border:1px solid #986d8c}
+.chat-title{font:18px Georgia,serif}.chat-status{font-size:11px;color:#b9d1b4;margin-top:3px}
+.back{background:#2b1d30;color:var(--pink);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.messages{display:flex;flex-direction:column;gap:10px;min-height:230px;max-height:42vh;overflow-y:auto;padding:5px 2px 12px}
+.msg{max-width:86%;padding:12px 14px;border-radius:16px;font-size:13px;line-height:1.5;white-space:pre-wrap}
+.msg.bot{align-self:flex-start;background:#2b1d31;border:1px solid #49344f;border-bottom-left-radius:5px}
+.msg.user{align-self:flex-end;background:linear-gradient(135deg,#814c75,#5b385f);border-bottom-right-radius:5px}
+.composer{display:flex;gap:8px;align-items:flex-end;margin-top:10px}.composer textarea{min-height:46px;max-height:110px;flex:1}.send{width:48px;height:46px;border:0;border-radius:13px;background:linear-gradient(135deg,#c17da8,#75446e);color:white;font-size:18px}
+.suggest-head{display:flex;justify-content:space-between;align-items:center;margin:15px 0 9px;font-size:12px;color:var(--pink)}
+.suggestions{display:flex;flex-direction:column;gap:7px}.suggestion{background:#24182b;border:1px solid #533a56;color:#ead9e9;border-radius:12px;padding:10px 12px;text-align:left;font-size:12px;line-height:1.4}
+.note{font-size:11px;color:#a994aa;line-height:1.5;margin-top:12px}
+.hidden{display:none!important}.empty{color:var(--muted);font-size:13px;padding:20px;text-align:center}
+footer{text-align:center;color:#79697d;font-size:10px;margin:24px 0 8px}
+@media(min-width:600px){.portrait{height:210px}.app{padding-top:28px}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="brand">Velvet <span>Stories</span></div><div class="eyebrow">your world · your story</div></div><div class="pill">prototype 0.2</div></header>
+<nav class="tabs" aria-label="Разделы">
+<button class="tab active" data-tab="stories">Истории</button>
+<button class="tab" data-tab="create">Создать</button>
+<button class="tab" data-tab="about">О проекте</button>
+</nav>
+
+<section id="stories" class="view active">
+<div class="hero"><div class="eyebrow">Истории, которые оживают</div><h1>Выбери, с чего<br>начнётся ваша история</h1><p class="sub">Знакомься с героями, погружайся в сюжет и решай сама, что сказать дальше.</p></div>
+<div class="section-head"><h2>Твои персонажи</h2><button class="small-btn" id="toCreate">＋ Новый герой</button></div>
+<div class="cards" id="characterCards">
+<article class="card"><div class="portrait"><span class="portrait-label">The hidden truth</span></div><div class="card-body"><div class="name">Доминик Росси</div><div class="desc">Сдержанный, опасный и привыкший всё контролировать.</div><span class="tag">Тайны · Напряжение</span></div><div class="card-actions"><button class="primary open-char" data-id="dom">Начать историю</button></div></article>
+<article class="card"><div class="portrait adrian"><span class="portrait-label">Between the lines</span></div><div class="card-body"><div class="name">Адриан Вейл</div><div class="desc">Холодный интеллектуал, за спокойствием которого скрывается прошлое.</div><span class="tag">Драма · Медленное сближение</span></div><div class="card-actions"><button class="primary open-char" data-id="adr">Начать историю</button></div></article>
+<article class="card"><div class="portrait leon"><span class="portrait-label">Summer after dark</span></div><div class="card-body"><div class="name">Леон Марш</div><div class="desc">Обаятельный музыкант, который не привык говорить о чувствах.</div><span class="tag">Романтика · Музыка</span></div><div class="card-actions"><button class="primary open-char" data-id="leo">Начать историю</button></div></article>
+</div>
+<div id="customCards" class="cards" style="margin-top:12px"></div>
+</section>
+
+<section id="create" class="view">
+<h1>Создай своего героя</h1><p class="sub">Задай характер, прошлое и атмосферу вашей истории. Позже добавим расширенные анкеты, фотографии и память персонажа.</p>
+<div class="panel">
+<label for="cName">Имя персонажа</label><input id="cName" maxlength="40" placeholder="Например, Александр Блэйк">
+<label for="cAge">Возраст</label><input id="cAge" maxlength="20" placeholder="Например, 29">
+<label for="cTraits">Характер и манера общения</label><textarea id="cTraits" placeholder="Уверенный, ироничный, заботливый, скрытный..."></textarea>
+<label for="cBio">Биография и сюжетная завязка</label><textarea id="cBio" placeholder="Кто он? Чем живёт? Как вы познакомились? Какие у него тайны?"></textarea>
+<label for="cGenre">Жанр истории</label><select id="cGenre"><option>Романтика и драма</option><option>Детектив и тайны</option><option>Фэнтези</option><option>Повседневность</option><option>Приключения</option><option>Мистика</option></select>
+<button class="primary" id="createCharacter" style="margin-top:16px">Создать персонажа</button>
+<p class="note">В этой версии персонаж сохраняется в браузере на этом устройстве. Подключение настоящего ИИ и облачной синхронизации — следующий этап.</p>
+</div>
+</section>
+
+<section id="about" class="view">
+<h1>Velvet Stories</h1><p class="sub">Личное пространство для интерактивных историй и общения с персонажами.</p>
+<div class="panel"><h2>Что уже работает</h2><p class="sub">• Переходы между разделами и открытие чатов.<br>• Отправка собственных сообщений.<br>• Подсказки-ответы: можно выбрать, изменить и только потом отправить.<br>• Создание и локальное сохранение своих персонажей.<br>• Адаптация интерфейса под экран iPhone.</p></div>
+<div class="panel"><h2>Что добавим дальше</h2><p class="sub">• Настоящие ответы ИИ с учётом биографии и истории диалога.<br>• Долговременную память персонажей и развитие отношений.<br>• Реалистичные портреты и иллюстрации сцен.<br>• Визуальные эпизоды и анимацию там, где это технически возможно.</p></div>
+<p class="note">Сейчас это интерактивный прототип: ответы персонажей демонстрационные, не генерируются настоящей нейросетью. Для ИИ потребуется подключить модель через защищённый сервер — ключи нельзя хранить прямо в приложении.</p>
+</section>
+
+<section id="chat" class="view">
+<div class="chat-top"><button class="back" id="backStories">←</button><div class="avatar" id="chatAvatar">D</div><div><div class="chat-title" id="chatName">Персонаж</div><div class="chat-status">● В истории</div></div></div>
+<div class="panel" style="padding:12px"><div class="eyebrow" id="chatGenre">Ваша история</div><div class="note" id="chatBio"></div></div>
+<div class="messages" id="messages" aria-live="polite"></div>
+<div class="suggest-head"><span>Не знаешь, что ответить?</span><button class="small-btn" id="refreshSuggestions">Обновить ↻</button></div>
+<div class="suggestions" id="suggestions"></div>
+<div class="composer"><textarea id="messageInput" rows="1" placeholder="Напиши свой ответ..."></textarea><button class="send" id="sendMessage" aria-label="Отправить">➤</button></div>
+<p class="note">Подсказка не отправляется автоматически. Выбери её, отредактируй при желании и нажми ➤.</p>
+</section>
+<footer>VELVET STORIES · MADE FOR YOUR IMAGINATION</footer>
+</div>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const builtins={
+ dom:{id:"dom",name:"Доминик Росси",age:"34",traits:"Сдержанный, властный, наблюдательный. Говорит коротко и уверенно; заботу чаще показывает поступками.",bio:"Доминик привык держать всё под контролем. Вы пересеклись из-за дела, о котором он предпочитает не говорить. За его холодной манерой скрывается сложная история.",genre:"Тайны · Напряжение",greeting:"Он задерживает на тебе внимательный взгляд. «Ты всё-таки пришла. Надеюсь, у тебя есть причина, по которой мне стоит выслушать тебя»."},
+ adr:{id:"adr",name:"Адриан Вейл",age:"31",traits:"Интеллектуальный, сдержанный, язвительный, постепенно раскрывается.",bio:"Адриан — архитектор, который избегает разговоров о прошлом. Вы познакомились поздним вечером в почти пустой галерее.",genre:"Драма · Медленное сближение",greeting:"Адриан закрывает книгу и чуть улыбается. «Любопытно. Обычно люди задают вопросы проще. С чего начнём?»"},
+ leo:{id:"leo",name:"Леон Марш",age:"27",traits:"Обаятельный, живой, творческий, иногда прячет серьёзность за шутками.",bio:"Леон играет в небольшой группе и живёт музыкой. Вы случайно встретились после его выступления.",genre:"Романтика · Музыка",greeting:"Он убирает гитару в чехол. «Ты слушала весь концерт? Тогда мне особенно интересно, что ты скажешь»."}
+};
+let active=null, turn=0, suggestionIndex=0;
+let custom=[];
+try{custom=JSON.parse(localStorage.getItem("velvet_custom")||"[]")}catch(e){custom=[]}
+let chats={};
+function showTab(name){
+ document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));
+ document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===name));
+}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
+$("toCreate").addEventListener("click",()=>showTab("create"));
+function allCharacters(){return {...builtins,...Object.fromEntries(custom.map(c=>[c.id,c]))}}
+function renderCustom(){
+ $("customCards").innerHTML="";
+ custom.forEach(c=>{
+  const art=document.createElement("article");art.className="card";
+  art.innerHTML='<div class="portrait leon"><span class="portrait-label">Your creation</span></div><div class="card-body"><div class="name"></div><div class="desc"></div><span class="tag"></span></div><div class="card-actions"><button class="primary">Начать историю</button></div>';
+  art.querySelector(".name").textContent=c.name;art.querySelector(".desc").textContent=c.traits||c.bio||"Твой новый персонаж";art.querySelector(".tag").textContent=c.genre;
+  art.querySelector("button").addEventListener("click",()=>openChat(c.id));$("customCards").appendChild(art);
+ });
+}
+function openChat(id){
+ active=allCharacters()[id];if(!active)return;
+ turn=0;suggestionIndex=0;
+ $("chatName").textContent=active.name;$("chatAvatar").textContent=(active.name||"?").trim().charAt(0).toUpperCase();
+ $("chatGenre").textContent=active.genre||"Ваша история";$("chatBio").textContent=active.bio||"";
+ $("messages").innerHTML="";
+ if(!chats[id])chats[id]=[{who:"bot",text:active.greeting||("«Рад нашей встрече. С чего начнём?»")}];
+ chats[id].forEach(m=>addMessage(m.who,m.text,false));
+ refreshSuggestions();showTab("chat");
+}
+function addMessage(who,text,save=true){
+ const d=document.createElement("div");d.className="msg "+(who==="user"?"user":"bot");d.textContent=text;$("messages").appendChild(d);$("messages").scrollTop=$("messages").scrollHeight;
+ if(save&&active){chats[active.id]=chats[active.id]||[];chats[active.id].push({who,text})}
+}
+function refreshSuggestions(){
+ if(!active)return;
+ const sets=[
+ ["«Кажется, ты привык, что всё идёт по твоему плану. А если сегодня будет иначе?»","«Я пришла не спорить. Просто хочу понять, что происходит на самом деле»","«Ты всегда такой загадочный или это особый случай?»","«Хорошо. Но теперь моя очередь задавать вопросы»"],
+ ["«А что, если я хочу узнать тебя настоящего, а не только ту версию, которую ты показываешь всем?»","«Ты говоришь так, будто уже знаешь, чем всё закончится»","«Мне нравится, что с тобой никогда не бывает скучно»","«Я пока не решила, доверять тебе или нет»"],
+ ["«Тогда расскажи мне то, чего обычно никому не рассказываешь»","«Я останусь. Но только если ты будешь честен со мной»","«Может, перестанем делать вид, что между нами ничего нет?»","«Удиви меня. Я слушаю»"]
+ ];
+ const list=sets[Math.min(turn,2)].map((_,i)=>sets[Math.min(turn,2)][(i+suggestionIndex)%4]);
+ $("suggestions").innerHTML="";
+ list.forEach(t=>{const b=document.createElement("button");b.className="suggestion";b.textContent=t;b.addEventListener("click",()=>{$("messageInput").value=t;$("messageInput").focus()});$("suggestions").appendChild(b)});
+}
+function send(){
+ const val=$("messageInput").value.trim();if(!val||!active)return;
+ addMessage("user",val);$("messageInput").value="";
+ turn++;
+ // Demo-only response: deliberately labeled in the About section; no network AI is connected yet.
+ const replies=[
+ "Он на мгновение замолкает, словно обдумывая твои слова. «Ты умеешь задавать вопросы, от которых непросто уйти»",
+ "В его взгляде появляется интерес. «Возможно, я недооценил тебя. Продолжай»",
+ "Он чуть смягчается. «Не обещаю, что будет просто. Но я хочу узнать, к чему это приведёт»",
+ "«Хорошо. Давай попробуем без недомолвок. По крайней мере, сегодня»"
+ ];
+ setTimeout(()=>{addMessage("bot",replies[(turn-1)%replies.length]);refreshSuggestions()},180);
+}
+$("sendMessage").addEventListener("click",send);
+$("messageInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}});
+$("refreshSuggestions").addEventListener("click",()=>{suggestionIndex=(suggestionIndex+1)%4;refreshSuggestions()});
+$("backStories").addEventListener("click",()=>showTab("stories"));
+document.querySelectorAll(".open-char").forEach(b=>b.addEventListener("click",()=>openChat(b.dataset.id)));
+$("createCharacter").addEventListener("click",()=>{
+ const name=$("cName").value.trim();if(!name){$("cName").focus();alert("Добавь имя персонажа.");return}
+ const c={id:"custom_"+Date.now(),name,age:$("cAge").value.trim(),traits:$("cTraits").value.trim(),bio:$("cBio").value.trim(),genre:$("cGenre").value,greeting:"Он/она смотрит на тебя с интересом. «Похоже, наша история начинается прямо сейчас. Что ты хочешь сказать?»"};
+ custom.push(c);try{localStorage.setItem("velvet_custom",JSON.stringify(custom))}catch(e){}
+ ["cName","cAge","cTraits","cBio"].forEach(id=>$(id).value="");renderCustom();openChat(c.id);
+});
+renderCustom();
+})();
+</script>
+</body></html>
