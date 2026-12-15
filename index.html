@@ -261,6 +261,7 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-window.auth = auth;  
+window.auth = auth;
+  window.firebaseReady = true;
 </script>
 </body></html>
