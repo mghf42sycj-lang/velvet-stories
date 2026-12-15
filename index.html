@@ -126,7 +126,13 @@ const builtins={
 let active=null, turn=0, suggestionIndex=0;
 let custom=[];
 try{custom=JSON.parse(localStorage.getItem("velvet_custom")||"[]")}catch(e){custom=[]}
-let chats={} , sending=false;
+let chats={};
+try{
+ chats=JSON.parse(localStorage.getItem("velvet_chats")||"{}");
+}catch(e){
+ chats={};
+}
+let sending=false;
 function showTab(name){
  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));
  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===name));
@@ -149,13 +155,20 @@ function openChat(id){
  $("chatName").textContent=active.name;$("chatAvatar").textContent=(active.name||"?").trim().charAt(0).toUpperCase();
  $("chatGenre").textContent=active.genre||"Ваша история";$("chatBio").textContent=active.bio||"";
  $("messages").innerHTML="";
- if(!chats[id])chats[id]=[{who:"bot",text:active.greeting||("«Рад нашей встрече. С чего начнём?»")}];
+ if(!chats[id]){
+ chats[id]=[{who:"bot",text:active.greeting||("«Рад нашей встрече. С чего начнём?»")}];
+ localStorage.setItem("velvet_chats",JSON.stringify(chats));
+}
  chats[id].forEach(m=>addMessage(m.who,m.text,false));
  refreshSuggestions();showTab("chat");
 }
 function addMessage(who,text,save=true){
  const d=document.createElement("div");d.className="msg "+(who==="user"?"user":"bot");d.textContent=text;$("messages").appendChild(d);$("messages").scrollTop=$("messages").scrollHeight;
- if(save&&active){chats[active.id]=chats[active.id]||[];chats[active.id].push({who,text})}
+ if(save&&active){
+ chats[active.id]=chats[active.id]||[];
+ chats[active.id].push({who,text});
+ localStorage.setItem("velvet_chats",JSON.stringify(chats));
+}
 }
 function refreshSuggestions(){
  if(!active)return;
