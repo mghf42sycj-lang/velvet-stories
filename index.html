@@ -197,4 +197,14 @@ $("createCharacter").addEventListener("click",()=>{
 renderCustom();
 })();
 </script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("Velvet Stories is ready"))
+      .catch(error => console.error("Service Worker error:", error));
+  });
+}
+</script>
 </body></html>
