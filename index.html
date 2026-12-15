@@ -183,6 +183,10 @@ function refreshSuggestions(){
 }
 async function send(){
  if(sending)return;
+ if(!window.auth || !window.auth.currentUser){
+ addMessage("bot","Сначала войди в свой аккаунт по электронной почте.",false);
+ return;
+}
  const val=$("messageInput").value.trim();if(!val||!active)return;
  addMessage("user",val);$("messageInput").value="";
  sending=true;
@@ -211,7 +215,7 @@ async function send(){
    method:"POST",
    headers:{
   "Content-Type":"application/json",
-  "Authorization":"Bearer "+(await auth.currentUser.getIdToken())
+  "Authorization":"Bearer "+(await window.auth.currentUser.getIdToken())
 },
    body:JSON.stringify({message:val,history:conversation,systemInstruction})
   });
