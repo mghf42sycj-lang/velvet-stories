@@ -214,7 +214,7 @@ function addMessage(who,text,save=true){
    if(part.startsWith("*") && part.endsWith("*") && part.length>2){
      const action=document.createElement("span");
      action.className="action-text";
-     action.textContent=part;
+     action.textContent=part.slice(1,-1);
      d.appendChild(action);
    }else{
      d.appendChild(document.createTextNode(part));
