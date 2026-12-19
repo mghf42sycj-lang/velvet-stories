@@ -195,16 +195,32 @@ document.getElementById("toggleSuggestions").addEventListener("click", function(
   this.textContent = suggestionsVisible
     ? "Скрыть варианты ответов ▴"
     : "Показать варианты ответов ▾";
-}); function refreshSuggestions(){
+}); 
+function refreshSuggestions(){
  if(!active)return;
- const sets=[
- ["«Кажется, ты привык, что всё идёт по твоему плану. А если сегодня будет иначе?»","«Я пришла не спорить. Просто хочу понять, что происходит на самом деле»","«Ты всегда такой загадочный или это особый случай?»","«Хорошо. Но теперь моя очередь задавать вопросы»"],
- ["«А что, если я хочу узнать тебя настоящего, а не только ту версию, которую ты показываешь всем?»","«Ты говоришь так, будто уже знаешь, чем всё закончится»","«Мне нравится, что с тобой никогда не бывает скучно»","«Я пока не решила, доверять тебе или нет»"],
- ["«Тогда расскажи мне то, чего обычно никому не рассказываешь»","«Я останусь. Но только если ты будешь честен со мной»","«Может, перестанем делать вид, что между нами ничего нет?»","«Удиви меня. Я слушаю»"]
- ];
- const list=sets[Math.min(turn,2)].map((_,i)=>sets[Math.min(turn,2)][(i+suggestionIndex)%4]);
- $("suggestions").innerHTML="";
- list.forEach(t=>{const b=document.createElement("button");b.className="suggestion";b.textContent=t;b.addEventListener("click",()=>{$("messageInput").value=t;$("messageInput").focus()});$("suggestions").appendChild(b)});
+
+ const list = generatedSuggestions;
+
+ $("suggestions").innerHTML = "";
+
+ if(!list || list.length !== 4)return;
+
+ const rotated = list.map(
+   (_,i)=>list[(i+suggestionIndex)%list.length]
+ );
+
+ rotated.forEach(t=>{
+   const b=document.createElement("button");
+   b.className="suggestion";
+   b.textContent=t;
+
+   b.addEventListener("click",()=>{
+     $("messageInput").value=t;
+     send();
+   });
+
+   $("suggestions").appendChild(b);
+ });
 }
 async function send(){
  if(sending)return;
