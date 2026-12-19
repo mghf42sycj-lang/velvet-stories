@@ -296,15 +296,16 @@ refreshSuggestions();
  }
 }
 $("sendMessage").addEventListener("click",send);
-  $("actionButton").addEventListener("click",()=>{
+$("actionButton").addEventListener("click",()=>{
  const input=$("messageInput");
  const start=input.selectionStart;
  const end=input.selectionEnd;
  const value=input.value;
 
  input.value=value.slice(0,start)+"**"+value.slice(end);
+
  input.focus();
- input.setSelectionRange(start+2,start+2);
+ input.setSelectionRange(start+1,start+1);
 });
 $("messageInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}});
 $("refreshSuggestions").addEventListener("click",()=>{suggestionIndex=(suggestionIndex+1)%4;refreshSuggestions()});
