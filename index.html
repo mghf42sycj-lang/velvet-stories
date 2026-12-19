@@ -137,7 +137,7 @@ const builtins={
  adr:{id:"adr",name:"Адриан Вейл",age:"31",traits:"Интеллектуальный, сдержанный, язвительный, постепенно раскрывается.",bio:"Адриан — архитектор, который избегает разговоров о прошлом. Вы познакомились поздним вечером в почти пустой галерее.",genre:"Драма · Медленное сближение",greeting:"Адриан закрывает книгу и чуть улыбается. «Любопытно. Обычно люди задают вопросы проще. С чего начнём?»"},
  leo:{id:"leo",name:"Леон Марш",age:"27",traits:"Обаятельный, живой, творческий, иногда прячет серьёзность за шутками.",bio:"Леон играет в небольшой группе и живёт музыкой. Вы случайно встретились после его выступления.",genre:"Романтика · Музыка",greeting:"Он убирает гитару в чехол. «Ты слушала весь концерт? Тогда мне особенно интересно, что ты скажешь»."}
 };
-let active=null, turn=0, suggestionIndex=0;
+let active=null, turn=0, suggestionIndex=0, generatedSuggestions=[];
 let custom=[];
 try{custom=JSON.parse(localStorage.getItem("velvet_custom")||"[]")}catch(e){custom=[]}
 let chats={};
@@ -264,8 +264,14 @@ async function send(){
   try{data=await response.json()}catch(e){throw new Error("Сервер вернул непонятный ответ.")}
   if(!response.ok)throw new Error(data.details||data.error||("Ошибка сервера: "+response.status));
   if(!data.reply||!String(data.reply).trim())throw new Error("Персонаж пока не смог ответить. Попробуй ещё раз.");
-  addMessage("bot",String(data.reply).trim());
-  refreshSuggestions();
+ addMessage("bot",String(data.reply).trim());
+
+   generatedSuggestions = Array.isArray(data.suggestions)
+  ? data.suggestions.slice(0,4).map(s=>String(s).trim()).filter(Boolean)
+  : [];
+   
+suggestionIndex = 0;
+refreshSuggestions();
  }catch(error){
   console.error("Velvet Stories AI:",error);
   addMessage("bot","Не удалось получить ответ: "+(error.message||"проверь подключение и попробуй ещё раз."),false);
