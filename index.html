@@ -118,8 +118,11 @@ footer{text-align:center;color:#79697d;font-size:10px;margin:24px 0 8px}
 <div class="chat-top"><button class="back" id="backStories">←</button><div class="avatar" id="chatAvatar">D</div><div><div class="chat-title" id="chatName">Персонаж</div><div class="chat-status">● В истории</div></div></div>
 <div class="panel" style="padding:12px"><div class="eyebrow" id="chatGenre">Ваша история</div><div class="note" id="chatBio"></div></div>
 <div class="messages" id="messages" aria-live="polite"></div>
-<div class="suggest-head"><span>Не знаешь, что ответить?</span><button class="small-btn" id="refreshSuggestions">Обновить ↻</button></div>
-<div class="suggestions" id="suggestions"></div>
+<div class="suggest-toggle">
+  <button class="small-btn" id="toggleSuggestions">Показать варианты ответов ▾</button>
+  <button class="small-btn" id="refreshSuggestions">Обновить ↻</button>
+</div>
+<div class="suggestions" id="suggestions" style="display:none"></div>
 <div class="composer"><textarea id="messageInput" rows="1" placeholder="Напиши свой ответ..."></textarea><button class="send" id="sendMessage" aria-label="Отправить">➤</button></div>
 <p class="note">Подсказка не отправляется автоматически. Выбери её, отредактируй при желании и нажми ➤.</p>
 </section>
