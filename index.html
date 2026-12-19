@@ -184,7 +184,18 @@ function addMessage(who,text,save=true){
  localStorage.setItem("velvet_chats",JSON.stringify(chats));
 }
 }
-function refreshSuggestions(){
+let suggestionsVisible = false;
+
+document.getElementById("toggleSuggestions").addEventListener("click", function(){
+  suggestionsVisible = !suggestionsVisible;
+
+  document.getElementById("suggestions").style.display =
+    suggestionsVisible ? "flex" : "none";
+
+  this.textContent = suggestionsVisible
+    ? "Скрыть варианты ответов ▴"
+    : "Показать варианты ответов ▾";
+}); function refreshSuggestions(){
  if(!active)return;
  const sets=[
  ["«Кажется, ты привык, что всё идёт по твоему плану. А если сегодня будет иначе?»","«Я пришла не спорить. Просто хочу понять, что происходит на самом деле»","«Ты всегда такой загадочный или это особый случай?»","«Хорошо. Но теперь моя очередь задавать вопросы»"],
