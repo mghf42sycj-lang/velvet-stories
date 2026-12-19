@@ -64,7 +64,18 @@ footer{text-align:center;color:#79697d;font-size:10px;margin:24px 0 8px}
 </style>
 </head>
 <body>
-<div class="app">
+<div id="loginScreen" style="display:none;position:fixed;inset:0;background:#160f19;z-index:9999;align-items:center;justify-content:center;padding:24px;">
+  <div style="background:#281b2d;padding:30px;border-radius:20px;width:100%;max-width:360px;text-align:center;color:white;">
+    <h2>Velvet Stories</h2>
+    <p>Войди, чтобы сохранить свои истории на всех устройствах</p>
+    <input id="loginEmail" type="email" placeholder="Твой Outlook email" style="width:100%;padding:14px;box-sizing:border-box;border-radius:10px;border:0;margin:12px 0;">
+    <button onclick="window.sendLoginLink(document.getElementById('loginEmail').value)" style="width:100%;padding:14px;border:0;border-radius:10px;background:#d9a7c7;color:#241526;font-weight:bold;">
+      Отправить ссылку для входа
+    </button>
+    <p id="loginStatus" style="font-size:13px;"></p>
+  </div>
+</div>
+ <div class="app">
 <header><div><div class="brand">Velvet <span>Stories</span></div><div class="eyebrow">your world · your story</div></div><div class="pill">prototype 0.2</div></header>
 <nav class="tabs" aria-label="Разделы">
 <button class="tab active" data-tab="stories">Истории</button>
