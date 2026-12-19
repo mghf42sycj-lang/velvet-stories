@@ -217,7 +217,11 @@ function openChat(id){
  localStorage.setItem("velvet_chats",JSON.stringify(chats));
 }
  chats[id].forEach(m=>addMessage(m.who,m.text,false));
- refreshSuggestions();showTab("chat");
+ refreshSuggestions();
+ showTab("chat");
+ requestAnimationFrame(()=>{
+  $("messages").scrollTop=$("messages").scrollHeight;
+ });
 }
 function addMessage(who,text,save=true){
  const d=document.createElement("div");
