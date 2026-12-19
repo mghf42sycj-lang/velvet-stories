@@ -226,10 +226,107 @@ let sending=false;
 function showTab(name){
  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));
  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===name));
+
+ if(name==="chats"){
+  renderChats();
+ }
 }
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
 $("toCreate").addEventListener("click",()=>showTab("create"));
 function allCharacters(){return {...builtins,...Object.fromEntries(custom.map(c=>[c.id,c]))}}
+ function renderChats(){
+ const list=$("chatList");
+ list.innerHTML="";
+
+ const characters=allCharacters();
+
+ const ids=Object.keys(chats).filter(id=>chats[id]?.length);
+
+ ids.sort((a,b)=>{
+  const pinA=pinnedChats.includes(a)?1:0;
+  const pinB=pinnedChats.includes(b)?1:0;
+  return pinB-pinA;
+ });
+
+ if(!ids.length){
+  list.innerHTML='<div class="empty">Здесь пока нет начатых переписок.</div>';
+  return;
+ }
+
+ ids.forEach(id=>{
+  const character=characters[id];
+  if(!character)return;
+
+  const messages=chats[id];
+  const last=messages[messages.length-1];
+  const pinned=pinnedChats.includes(id);
+
+  const card=document.createElement("article");
+  card.className="card";
+
+  const body=document.createElement("div");
+  body.className="card-body";
+
+  const name=document.createElement("div");
+  name.className="name";
+  name.textContent=character.name;
+
+  const preview=document.createElement("div");
+  preview.className="desc";
+  preview.textContent=last?.text||"Переписка началась";
+
+  body.append(name,preview);
+
+  const actions=document.createElement("div");
+  actions.className="card-actions";
+
+  const open=document.createElement("button");
+  open.className="primary";
+  open.textContent="Открыть чат";
+  open.addEventListener("click",()=>openChat(id));
+
+  const pin=document.createElement("button");
+  pin.className="secondary";
+  pin.style.marginTop="8px";
+  pin.textContent=pinned?"Открепить":"Закрепить";
+  pin.addEventListener("click",()=>togglePin(id));
+
+  const del=document.createElement("button");
+  del.className="danger";
+  del.style.marginTop="8px";
+  del.textContent="Удалить чат";
+  del.addEventListener("click",()=>deleteChat(id));
+
+  actions.append(open,pin,del);
+  card.append(body,actions);
+  list.appendChild(card);
+ });
+}
+ function togglePin(id){
+ if(pinnedChats.includes(id)){
+  pinnedChats=pinnedChats.filter(item=>item!==id);
+ }else{
+  pinnedChats.push(id);
+ }
+
+ localStorage.setItem("velvet_pinned",JSON.stringify(pinnedChats));
+ renderChats();
+}
+
+function deleteChat(id){
+ const character=allCharacters()[id];
+ const name=character?.name||"этот персонаж";
+
+ if(!confirm("Удалить переписку с персонажем «"+name+"»? Восстановить её будет нельзя."))return;
+
+ delete chats[id];
+ pinnedChats=pinnedChats.filter(item=>item!==id);
+
+ localStorage.setItem("velvet_chats",JSON.stringify(chats));
+ localStorage.setItem("velvet_pinned",JSON.stringify(pinnedChats));
+
+ renderChats();
+}
 function renderCustom(){
  $("customCards").innerHTML="";
  custom.forEach(c=>{
