@@ -14,15 +14,40 @@
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 body{background:radial-gradient(ellipse at 50% -20%,#48243f 0%,#1b1120 42%,#100b14 78%);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 button,input,textarea,select{font:inherit}button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.app{max-width:760px;margin:0 auto;min-height:100dvh;padding:18px 16px 30px}
+.app{max-width:760px;margin:0 auto;min-height:100dvh;padding:18px 16px 100px}
 header{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 20px}
 .brand{font-family:Georgia,serif;font-size:26px;letter-spacing:.5px}.brand span{color:var(--pink)}
 .eyebrow{font-size:10px;letter-spacing:2.4px;color:var(--gold);text-transform:uppercase;margin-top:3px}
 .pill{border:1px solid #68445f;border-radius:30px;padding:8px 12px;color:var(--pink);font-size:11px;background:#281a2a}
 h1{font:26px Georgia,serif;margin:10px 0 7px}h2{font:21px Georgia,serif;margin:0 0 14px}
 .sub{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 18px}
-.tabs{display:flex;gap:8px;padding:5px;background:#170f1c;border:1px solid var(--line);border-radius:16px;margin-bottom:22px}
-.tab{flex:1;border:0;border-radius:12px;padding:11px 6px;background:transparent;color:var(--muted);font-size:13px}
+.tabs{
+ position:fixed;
+ bottom:0;
+ left:50%;
+ transform:translateX(-50%);
+ width:100%;
+ max-width:760px;
+ display:flex;
+ gap:8px;
+ padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+ background:rgba(23,15,28,.96);
+ border:1px solid var(--line);
+ border-bottom:0;
+ border-radius:18px 18px 0 0;
+ z-index:1000;
+ backdrop-filter:blur(14px);
+}
+
+.tab{
+ flex:1;
+ border:0;
+ border-radius:12px;
+ padding:12px 6px;
+ background:transparent;
+ color:var(--muted);
+ font-size:13px;
+}
 .tab.active{background:linear-gradient(135deg,#69405f,#3c2946);color:white;box-shadow:0 4px 14px #0005}
 .view{display:none}.view.active{display:block}
 .hero{border:1px solid #63445f;border-radius:22px;padding:20px;background:linear-gradient(135deg,#3b2038,#211626 68%);margin-bottom:20px;position:relative;overflow:hidden}
@@ -115,11 +140,11 @@ footer{text-align:center;color:#79697d;font-size:10px;margin:24px 0 8px}
   </div>
 </div>
  <div class="app">
-<header><div><div class="brand">Velvet <span>Stories</span></div><div class="eyebrow">your world · your story</div></div><div class="pill">prototype 0.2</div></header>
+<header><div><div class="brand">Velvet <span>Stories</span></div><div class="eyebrow">your world · your story</div></div></header>
 <nav class="tabs" aria-label="Разделы">
 <button class="tab active" data-tab="stories">Истории</button>
+<button class="tab" data-tab="chats">Чаты</button>
 <button class="tab" data-tab="create">Создать</button>
-<button class="tab" data-tab="about">О проекте</button>
 </nav>
 
 <section id="stories" class="view active">
@@ -146,11 +171,13 @@ footer{text-align:center;color:#79697d;font-size:10px;margin:24px 0 8px}
 </div>
 </section>
 
-<section id="about" class="view">
-<h1>Velvet Stories</h1><p class="sub">Личное пространство для интерактивных историй и общения с персонажами.</p>
-<div class="panel"><h2>Что уже работает</h2><p class="sub">• Переходы между разделами и открытие чатов.<br>• Отправка собственных сообщений.<br>• Подсказки-ответы: можно выбрать, изменить и только потом отправить.<br>• Создание и локальное сохранение своих персонажей.<br>• Адаптация интерфейса под экран iPhone.</p></div>
-<div class="panel"><h2>Что добавим дальше</h2><p class="sub">• Настоящие ответы ИИ с учётом биографии и истории диалога — подключаем сейчас.<br>• Долговременную память персонажей и развитие отношений.<br>• Реалистичные портреты и иллюстрации сцен.<br>• Визуальные эпизоды и анимацию там, где это технически возможно.</p></div>
-<p class="note">Ответы персонажей генерируются ИИ через сервер. Не публикуй адрес сервера вместе с секретными ключами: ключ Gemini хранится отдельно на сервере.</p>
+<section id="chats" class="view">
+ <div class="hero">
+  <div class="eyebrow">Твои истории</div>
+  <h1>Мои чаты</h1>
+  <p class="sub">Все начатые переписки в одном месте.</p>
+ </div>
+ <div id="chatList" class="cards"></div>
 </section>
 
 <section id="chat" class="view">
