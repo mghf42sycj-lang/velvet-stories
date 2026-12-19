@@ -265,6 +265,10 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+  const actionCodeSettings = {
+  url: "https://mghf42sycj-lang.github.io/velvet-stories/",
+  handleCodeInApp: true
+};
 window.auth = auth;
   window.firebaseReady = true;
   window.sendLoginLink = async function(email) {
