@@ -81,6 +81,10 @@ textarea{resize:vertical;min-height:90px;line-height:1.45}input:focus,textarea:f
 .hidden{display:none!important}.empty{color:var(--muted);font-size:13px;padding:20px;text-align:center}
 footer{text-align:center;color:#79697d;font-size:10px;margin:24px 0 8px}
 @media(min-width:600px){.portrait{height:210px}.app{padding-top:28px}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.action-text{
+ color:#a994aa;
+ font-style:italic;
+}
 </style>
 </head>
 <body>
@@ -201,12 +205,30 @@ function openChat(id){
  refreshSuggestions();showTab("chat");
 }
 function addMessage(who,text,save=true){
- const d=document.createElement("div");d.className="msg "+(who==="user"?"user":"bot");d.textContent=text;$("messages").appendChild(d);$("messages").scrollTop=$("messages").scrollHeight;
+ const d=document.createElement("div");
+ d.className="msg "+(who==="user"?"user":"bot");
+
+ const parts=String(text).split(/(\*[^*]+\*)/g);
+
+ parts.forEach(part=>{
+   if(part.startsWith("*") && part.endsWith("*") && part.length>2){
+     const action=document.createElement("span");
+     action.className="action-text";
+     action.textContent=part;
+     d.appendChild(action);
+   }else{
+     d.appendChild(document.createTextNode(part));
+   }
+ });
+
+ $("messages").appendChild(d);
+ $("messages").scrollTop=$("messages").scrollHeight;
+
  if(save&&active){
- chats[active.id]=chats[active.id]||[];
- chats[active.id].push({who,text});
- localStorage.setItem("velvet_chats",JSON.stringify(chats));
-}
+  chats[active.id]=chats[active.id]||[];
+  chats[active.id].push({who,text});
+  localStorage.setItem("velvet_chats",JSON.stringify(chats));
+ }
 }
 let suggestionsVisible = false;
 
