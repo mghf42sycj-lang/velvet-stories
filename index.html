@@ -211,6 +211,12 @@ let active=null, turn=0, suggestionIndex=0, generatedSuggestions=[];
 let custom=[];
 try{custom=JSON.parse(localStorage.getItem("velvet_custom")||"[]")}catch(e){custom=[]}
 let chats={};
+ let pinnedChats=[];
+try{
+ pinnedChats=JSON.parse(localStorage.getItem("velvet_pinned")||"[]");
+}catch(e){
+ pinnedChats=[];
+};
 try{
  chats=JSON.parse(localStorage.getItem("velvet_chats")||"{}");
 }catch(e){
