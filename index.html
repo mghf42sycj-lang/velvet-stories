@@ -252,7 +252,7 @@ if("serviceWorker" in navigator){
 </script>
  <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import { getAuth, sendSignInLinkToEmail, isSignInWithEmailLink, signInWithEmailLink } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getAuth, sendSignInLinkToEmail, isSignInWithEmailLink, signInWithEmailLink, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyDnDetXTUDr5x9dkYrGNp2filD1-vbYmto",
@@ -267,5 +267,34 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 window.auth = auth;
   window.firebaseReady = true;
+  window.sendLoginLink = async function(email) {
+  try {
+    await sendSignInLinkToEmail(auth, email, actionCodeSettings);
+    localStorage.setItem("emailForSignIn", email);
+    document.getElementById("loginStatus").textContent =
+      "Ссылка для входа отправлена на почту!";
+  } catch (error) {
+    document.getElementById("loginStatus").textContent =
+      "Ошибка: " + error.message;
+  }
+};
+
+window.completeLogin = async function() {
+  if (isSignInWithEmailLink(auth, window.location.href)) {
+    let email = localStorage.getItem("emailForSignIn");
+    if (!email) email = prompt("Введи свой Outlook email:");
+    await signInWithEmailLink(auth, email, window.location.href);
+    localStorage.removeItem("emailForSignIn");
+    window.history.replaceState({}, "", window.location.pathname);
+  }
+};
+
+window.completeLogin();
+  onAuthStateChanged(auth, (user) => {
+  const loginScreen = document.getElementById("loginScreen");
+  if (loginScreen) {
+    loginScreen.style.display = user ? "none" : "flex";
+  }
+});
 </script>
 </body></html>
